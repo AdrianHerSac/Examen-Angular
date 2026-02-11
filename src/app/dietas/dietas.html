@@ -1,0 +1,134 @@
+<h1>Kilometraje-Dietas</h1>
+
+<div id="card" class="bg-white shadow-md rounded-3xl p-6 mt-6">
+
+  <form [formGroup]="dietaForm" class="space-y-8">
+    <div class="flex gap-12">
+      <div class="flex flex-col flex-1">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" formControlName="nombre" [class.border-red-500]="isFieldInvalid('nombre')"
+          class="border border-black px-3 py-2 w-full">
+        <span *ngIf="isFieldInvalid('nombre')" class="text-red-500 text-sm mt-1">
+          {{ getErrorMessage('nombre') }}
+        </span>
+      </div>
+      <div class="flex flex-col flex-1">
+        <label for="dni">DNI/NIE</label>
+        <input type="text" id="dni" formControlName="dni" [class.border-red-500]="isFieldInvalid('dni')"
+          class="border border-black px-3 py-2 w-full" placeholder="12345678A o X1234567L"/>
+        <span *ngIf="isFieldInvalid('dni')" class="text-red-500 text-sm mt-1">
+          {{ getErrorMessage('dni') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="flex gap-6">
+      <div class="flex flex-col flex-1">
+        <label for="horaInicio">Hora Inicio</label>
+        <input type="text" id="horaInicio" formControlName="horaInicio"
+          [class.border-red-500]="isFieldInvalid('horaInicio')" class="border border-black px-3 py-2 w-full"
+          placeholder="HH:MM">
+        <span *ngIf="isFieldInvalid('horaInicio')" class="text-red-500 text-sm mt-1">
+          {{ getErrorMessage('horaInicio') }}
+        </span>
+      </div>
+      <div class="flex flex-col flex-1">
+        <label for="horaFin">Hora Fin</label>
+        <input type="text" id="horaFin" formControlName="horaFin" [class.border-red-500]="isFieldInvalid('horaFin')"
+          class="border border-black px-3 py-2 w-full" placeholder="HH:MM">
+        <span *ngIf="isFieldInvalid('horaFin')" class="text-red-500 text-sm mt-1">
+          {{ getErrorMessage('horaFin') }}
+        </span>
+      </div>
+      <div class="flex flex-col flex-1">
+        <label for="numeroHoras">Número de horas</label>
+        <input type="number" id="numeroHoras" formControlName="numeroHoras"
+          class="border border-black px-3 py-2 w-full bg-gray-100" readonly>
+      </div>
+    </div>
+
+    <div class="flex gap-6">
+      <div class="flex flex-col flex-1">
+        <label for="fecha">Fecha</label>
+        <input type="text" id="fecha" formControlName="fecha" [class.border-red-500]="isFieldInvalid('fecha')"
+          class="border border-black px-3 py-2 w-full" placeholder="DD/MM/AAAA">
+        <span *ngIf="isFieldInvalid('fecha')" class="text-red-500 text-sm mt-1">
+          {{ getErrorMessage('fecha') }}
+        </span>
+      </div>
+      <div class="flex flex-col flex-1">
+        <label for="ciudad">Ciudad</label>
+        <select id="ciudad" formControlName="ciudad" (change)="onCiudadChange($event)"
+          [class.border-red-500]="isFieldInvalid('ciudad')" class="border border-black px-3 py-2 w-full">
+          <option value="">Seleccione una ciudad</option>
+          <option *ngFor="let ciudad of ciudades" [value]="ciudad.ciudad">
+            {{ ciudad.ciudad }}
+          </option>
+        </select>
+        <span *ngIf="isFieldInvalid('ciudad')" class="text-red-500 text-sm mt-1">
+          {{ getErrorMessage('ciudad') }}
+        </span>
+      </div>
+      <div class="flex flex-col flex-1">
+        <label for="km">KM</label>
+        <input type="number" id="km" formControlName="km" [class.border-red-500]="isFieldInvalid('km')"
+          class="border border-black px-3 py-2 w-full" readonly>
+        <span *ngIf="isFieldInvalid('km')" class="text-red-500 text-sm mt-1">
+          {{ getErrorMessage('km') }}
+        </span>
+      </div>
+    </div>
+
+    <button type="button" (click)="agregarDieta()" id="agregarDieta"
+      class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4">
+      Agregar
+    </button>
+
+    <div class="mt-6 overflow-x-auto shadow-md rounded-3xl">
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-white uppercase bg-black border-b-2">
+          <tr>
+            <th class="py-3 px-4">Fecha</th>
+            <th class="py-3 px-4">Ciudad</th>
+            <th class="py-3 px-4">KM</th>
+            <th class="py-3 px-4">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let linea of lineasForm.controls; let i = index"
+            class="border-b border-gray-300 bg-white hover:bg-gray-100 transition">
+            <td class="py-3 px-4">{{ linea.value.fecha }}</td>
+            <td class="py-3 px-4">{{ linea.value.ciudad }}</td>
+            <td class="py-3 px-4">{{ linea.value.km }}</td>
+            <td class="py-3 px-4">
+              <button type="button" (click)="borrarLinea(i)"
+                class="text-white bg-red-600 hover:bg-red-400 font-bold px-3 py-1 rounded transition">
+                Borrar
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="lineasForm.controls.length === 0">
+            <td colspan="4" class="py-8 text-center text-gray-500 italic">No hay dietas añadidas</td>
+          </tr>
+        </tbody>
+        <tfoot *ngIf="lineasForm.controls.length > 0" class="bg-gray-100 font-bold border-t-2 border-gray-400">
+          <tr>
+            <td colspan="1" class="py-3 px-4 text-left">KM Totales:</td>
+            <td class="py-3 px-4 text-left">{{ kmTotales }}</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td colspan="1" class="py-3 px-4 text-left">Importe Total:</td>
+            <td class="py-3 px-4 text-left">{{ importeTotal | number:'1.2-2' }}€</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </form>
+
+  <button type="button" (click)="grabar()" id="grabar"
+    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4">
+    Grabar
+  </button>
+</div>

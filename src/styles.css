@@ -1,3 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+body {
+    background: linear-gradient(135deg, #ffffff 30%, #000000 60%, #000000 90%, #ffffff 100%);
+}
+
+#card {
+    background: linear-gradient(165deg, #000000 0%, #ffffff 10%, #ffffff 90%, #000000 100%);
+    background-color: rgb(255, 255, 255);
+    border-radius: 35px;
+    padding: 40px;
+    margin: 40px;
+}
